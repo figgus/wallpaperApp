@@ -18,9 +18,8 @@ public class Wallpaper
         string rutaLocal = obtenerRutaJson();
         if (!File.Exists(rutaLocal))
         {
-            File.Create(rutaLocal);
             string texto = JsonConvert.SerializeObject(new JsonModel());
-
+            File.WriteAllText(rutaLocal, texto);
         }
 
 
@@ -54,8 +53,7 @@ public class Wallpaper
     {
 
         Console.WriteLine("Cambiando wallpaper!");
-        string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
-        folderPath += "\\wallpapers";
+        string folderPath = @"E:\wallpapers";
 
         Console.WriteLine("buscando imagenes en " + folderPath);
 
@@ -120,7 +118,7 @@ public class Wallpaper
         rutaLocal += "\\data.json";
         res = File.ReadAllText(rutaLocal );
         var obj = JsonConvert.DeserializeObject<JsonModel>(res);
-        return obj.UltimaImagenUsada;
+        return obj?.UltimaImagenUsada ?? "";
     }
 
 
